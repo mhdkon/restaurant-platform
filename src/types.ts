@@ -1,8 +1,8 @@
 export type ReservationStatus =
   | "confirmed"
   | "pending"
-  | "cancelled"
-  | "completed";
+  | "completed"
+  | "cancelled";
 
 export interface Reservation {
   id: number;
@@ -13,13 +13,15 @@ export interface Reservation {
   table: string;
   status: ReservationStatus;
   phone: string;
+  email: string;
+  notes: string;
 }
 
 export interface Table {
   id: number;
   name: string;
   capacity: number;
-  status: "available" | "occupied" | "reserved";
+  status: "available" | "reserved" | "occupied";
 }
 
 export interface Customer {
@@ -38,4 +40,12 @@ export interface MenuItem {
   price: number;
   category: string;
   available: boolean;
+}
+
+// 👇 Nuevo tipo para empresas
+export interface Company {
+  id: string;
+  name: string;
+  slug: string;
+  logo?: string;
 }
