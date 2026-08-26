@@ -28,9 +28,9 @@ import {
   ChevronRight,
   Clock3,
   LogOut,
-  Building2,
   User,
   Lock,
+  AlertCircle, // ✅ AÑADIDO: antes faltaba
 } from "lucide-react";
 
 import type {
@@ -327,8 +327,6 @@ function AuthProvider({ children }: { children: React.ReactNode }) {
   const logout = () => {
     setUser(null);
     localStorage.removeItem("restaupro_user");
-    // Opcional: limpiar datos de la empresa al cerrar sesión
-    // pero los mantenemos para que al volver a entrar estén
   };
 
   return (
@@ -464,7 +462,7 @@ function MainApp() {
             reservations={reservations}
             tables={tables}
             onNavigate={setCurrentPage}
-            addToast={addToast}
+            // ✅ Eliminado addToast porque no se usa en DashboardPage
           />
         );
     }
@@ -483,8 +481,8 @@ function MainApp() {
           <div key={toast.id} className={`toast toast-${toast.type}`}>
             <div className="toast-icon">
               {toast.type === "success" && <CheckCircle2 size={18} />}
-              {toast.type === "error" && <CircleX size={18} />}
-              {toast.type === "info" && <Info size={18} />}
+              {toast.type === "error" && <X size={18} />}
+              {toast.type === "info" && <AlertCircle size={18} />}
             </div>
             <span>{toast.message}</span>
             <button onClick={() => removeToast(toast.id)}>
@@ -685,21 +683,19 @@ function Header({ company, onLogout }: HeaderProps) {
 }
 
 // ============================================================
-// DASHBOARD (sin cambios, pero con addToast)
+// DASHBOARD (sin addToast)
 // ============================================================
 
 interface DashboardPageProps {
   reservations: Reservation[];
   tables: Table[];
   onNavigate: (page: Page) => void;
-  addToast: (type: ToastType, message: string) => void;
 }
 
 function DashboardPage({
   reservations,
   tables,
   onNavigate,
-  addToast,
 }: DashboardPageProps) {
   const today = new Date().toISOString().split("T")[0];
   const todayReservations = reservations.filter((r) => r.date === today);
@@ -2478,16 +2474,6 @@ function TableSummaryCard({
       </div>
     </div>
   );
-}
-
-// Icono de CircleX para toasts (no estaba importado)
-function CircleX(props: any) {
-  return <X {...props} />;
-}
-
-// Icono de Info para toasts
-function Info(props: any) {
-  return <AlertCircle {...props} />;
 }
 
 // ============================================================

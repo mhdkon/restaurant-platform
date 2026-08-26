@@ -42,7 +42,7 @@ export interface MenuItem {
   available: boolean;
 }
 
-// 👇 Nuevo tipo para empresas
+// Empresas / restaurantes
 export interface Company {
   id: string;
   name: string;
